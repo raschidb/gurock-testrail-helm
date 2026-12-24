@@ -7,7 +7,7 @@ metadata:
   labels:
   {{- include "chart.labels" . | nindent 4 }}
 spec:
-  storageClassName: {{ .Values.pvc.storageClassMysql | quote }}
+  storageClassName: {{ .Values.pvc.mysql.storageClass | quote }}
   accessModes:
   - ReadWriteOnce
   resources:

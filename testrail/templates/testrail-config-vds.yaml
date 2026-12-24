@@ -77,8 +77,8 @@ spec:
                 {{ "{{" }} printf "    |--------------------------------------------------------------------" {{ "}}" }}
                 {{ "{{" }} printf "    */" {{ "}}" }}
                 {{- if .Values.configphpSecret.modeDebug   }}
-                {{ "{{" }} printf "    define('DEPLOY_DEBUG', {{ tpl .Values.configphpSecret.deployDebug . }});" {{ "}}" }}
-                {{ "{{" }} printf "    define('DEPLOY_DEBUG_TASK', {{  tpl .Values.configphpSecret.deployDebugTask . }});" {{ "}}" }}
+                {{ "{{" }} printf "    define('DEPLOY_DEBUG', {{ tpl (toString .Values.configphpSecret.deployDebug) . }});" {{ "}}" }}
+                {{ "{{" }} printf "    define('DEPLOY_DEBUG_TASK', {{  tpl (toString .Values.configphpSecret.deployDebugTask) . }});" {{ "}}" }}
                 {{- end }}
                 {{ "{{" }} printf "    define('CASSANDRA_HOSTNAME', '{{ tpl .Values.configphpSecret.cassandraHostname . }}');" {{ "}}" }}
                 {{ "{{" }} printf "    define('CASSANDRA_PORT', {{ tpl .Values.configphpSecret.cassandraPort . }});" {{ "}}" }}

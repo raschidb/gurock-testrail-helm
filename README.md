@@ -43,12 +43,6 @@ For anything other than development, use an external MySQL database.
      testrail:
        image:
          tag: "7.0"
-     # Required: the Cassandra deployment reads its settings from here
-     cassandra:
-       replicas: 1
-       image:
-         repository: testrail/cassandra
-         tag: latest        # pin a version for real use
      ingress:
        host: testrail.example.com
        ingressClassName: nginx
@@ -65,7 +59,6 @@ For anything other than development, use an external MySQL database.
      dbHostname: "mysql.example.com:3306"
      dbDatabase: testrail
      dbUsername: testrail
-     modeDebug: false       # required unless deployDebug and deployDebugTask are set
 
    pvc:
      cassandra:
@@ -90,7 +83,8 @@ With another release name, set `configphpSecret.cassandraHostname` to the name o
 |---|---|---|
 | `testrail.replicas` | `1` | TestRail replicas |
 | `testrail.testrail.image.repository` / `.tag` | `testrail/apache` / `7.0` | TestRail image |
-| `testrail.cassandra.*` | *not set, required* | Cassandra `replicas` and `image` |
+| `testrail.cassandra.replicas` | `1` | Cassandra replicas |
+| `testrail.cassandra.image.repository` / `.tag` | `testrail/cassandra` / `latest` | Cassandra image. Pin a version for real use |
 | `testrail.ingress.enabled` | `true` | Create the ingress |
 | `testrail.ingress.host` / `.path` | `testrail.company.com` / `/` | Public URL |
 | `testrail.ingress.tls` / `.secretName` | `true` / `testrail-secret` | TLS and certificate secret |
@@ -101,9 +95,10 @@ With another release name, set `configphpSecret.cassandraHostname` to the name o
 | `configphpSecret.vaultMysqlSecretKey` | `mysqlpass` | MySQL password key |
 | `configphpSecret.vaultCassandraSecretKey` | `cassandrapass` | Cassandra password key |
 | `configphpSecret.dbHostname` | `bdd_host:3310` | MySQL `host:port` |
-| `configphpSecret.modeDebug` | `true` | If `true`, also set `deployDebug` and `deployDebugTask` to `"true"` or `"false"` |
+| `configphpSecret.modeDebug` | `false` | Write the debug settings to `config.php` |
+| `configphpSecret.deployDebug` / `.deployDebugTask` | `true` / `true` | Debug flags, used only when `modeDebug` is `true` |
 | `pvc.cassandra.*` / `pvc.opt.*` | see `values.yaml` | Storage class, size, PersistentVolume name |
-| `svc.ports` | `8000` → `80` | TestRail service. Keep port `8000`: the ingress uses it |
+| `svc.ports` | `8000` → `80` | TestRail service. The ingress uses the first port |
 | `mysql.modeDev` | `false` | Deploy a development MySQL 8 |
 | `mysql.dumpPath` | `path_to/dump` | Absolute directory on the node, holding the SQL dump to load |
 
@@ -113,7 +108,6 @@ With `mysql.modeDev: true`, set `configphpSecret.dbHostname` to `testrail-mysql-
 
 ## Known limitations
 
-- `testrail.cassandra` must be set, and `modeDebug` disabled or completed, or the templates fail to render.
 - The security contexts in `values.yaml` sit under `testrail.ingress` and are not applied to the pods.
 - No probes and no resource requests or limits.
 - Pods are not restarted automatically when a Vault secret changes.
