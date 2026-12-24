@@ -30,5 +30,5 @@ spec:
           service:
             name: {{ include "chart.fullname" . }}-svc
             port:
-              number: 8000
+              number: {{ (index .Values.svc.ports 0).port }}
 {{ end }}

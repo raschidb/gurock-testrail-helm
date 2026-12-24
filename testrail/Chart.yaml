@@ -3,4 +3,4 @@ appVersion: 8.0.4
 description: Helm Chart for testrail
 name: testrail
 type: application
-version: 1.0.26
+version: 1.0.27

@@ -7,6 +7,11 @@ testrail:
 #      tag: "8.0.1"
 #      tag: "7.5"
       tag: "7.0"
+  cassandra:
+    replicas: 1
+    image:
+      repository: testrail/cassandra
+      tag: latest
   ingress:
   # TODO add ingressclassname
     enabled: true
@@ -18,7 +23,8 @@ testrail:
       # ingress.kubernetes.io/rewrite-target: /
       # acme.cert-manager.io/http01-edit-in-place: "true"
       cert-manager.io/cluster-issuer: acme-issuer
-      cert-manager.io/common-name: testrail.kubernetes.local
+      # Optionnel, doit etre identique a ingress.host
+      # cert-manager.io/common-name: testrail.company.com
     tls: true
     secretName: testrail-secret
     podSecurityContext:
@@ -57,19 +63,18 @@ configphpSecret:
 # Path et mode debug DEPLOY_DEBUG et DEPLOY_DEBUG_TASK a true
   logPath: /opt/testrail/logs/
   auditPath: /opt/testrail/audit/
-  modeDebug: true
+  modeDebug: false
+# Utilises uniquement si modeDebug est a true
+  deployDebug: true
+  deployDebugTask: true
 kubernetesClusterDomain: cluster.local
 
+# Service Cassandra (image et replicas : voir testrail.cassandra)
 cassandra:
-  cassandra:
-    image:
-      repository: testrail/cassandra
-      tag: latest
   ports:
   - name: cassandra
     port: 9042
     targetPort: 9042
-  replicas: 1
   type: ClusterIP
 
 pvc:
@@ -84,7 +89,7 @@ pvc:
     storageRequest: 1Gi
     persistentVolumeName: testrail-opt-pv
 
-# Si mysql.modeDebug est a true pas de retain pour ce pvc 
+# Si mysql.modeDev est a true pas de retain pour ce pvc 
   mysql:
     storageClass: longhorn
     storageRequest: 500Mi
